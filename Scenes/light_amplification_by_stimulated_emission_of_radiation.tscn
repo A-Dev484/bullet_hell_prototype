@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3 uid="uid://dj1omp8w0qbnu"]
+
+[ext_resource type="Texture2D" uid="uid://b4c05r6ptfi8c" path="res://Sprites/laser.png" id="1_ly3b2"]
+[ext_resource type="Script" uid="uid://bcxnd8g5j6qg5" path="res://Scripts/laser.gd" id="1_s712l"]
+[ext_resource type="Texture2D" uid="uid://bbemdj4b22fr8" path="res://Sprites/warning line.png" id="2_04vi8"]
+[ext_resource type="Texture2D" uid="uid://c56gikydrp0ln" path="res://Sprites/charge.png" id="2_15des"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s712l"]
+size = Vector2(30, 909)
+
+[node name="Light Amplification by Stimulated Emission of Radiation" type="Node2D"]
+script = ExtResource("1_s712l")
+
+[node name="Warning" type="Sprite2D" parent="."]
+position = Vector2(0, 450)
+scale = Vector2(0.095, 0.095)
+texture = ExtResource("2_04vi8")
+
+[node name="Charge" type="Sprite2D" parent="."]
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("2_15des")
+
+[node name="Laser" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, 435)
+scale = Vector2(0.095, 0.095)
+texture = ExtResource("1_ly3b2")
+
+[node name="Hitbox" type="Area2D" parent="."]
+position = Vector2(0, -870)
+collision_layer = 2
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, 436.5)
+shape = SubResource("RectangleShape2D_s712l")
+
+[node name="Life" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="Life" to="." method="_on_life_insurance_payout"]

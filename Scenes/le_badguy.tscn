@@ -1,0 +1,78 @@
+[gd_scene load_steps=9 format=3 uid="uid://ct4spo2jjc61p"]
+
+[ext_resource type="Script" uid="uid://d1bl758dyfkra" path="res://Scripts/le_badguy.gd" id="1_6g7w7"]
+[ext_resource type="Texture2D" uid="uid://dkol5vejif2q" path="res://Sprites/bad guy.png" id="1_ljeia"]
+[ext_resource type="Script" uid="uid://d1f6hwr373qr4" path="res://Scripts/badguy_health.gd" id="3_50soh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_50soh"]
+size = Vector2(54, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wx5jy"]
+size = Vector2(16, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1fnuj"]
+size = Vector2(98, 23)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ljeia"]
+size = Vector2(98, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6g7w7"]
+size = Vector2(54, 58)
+
+[node name="le_badguy" type="CharacterBody2D"]
+script = ExtResource("1_6g7w7")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.095, 0.095)
+texture = ExtResource("1_ljeia")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("3_50soh")
+
+[node name="Invincibility" type="Timer" parent="Hurtbox"]
+wait_time = 0.075
+one_shot = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -17)
+shape = SubResource("RectangleShape2D_50soh")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, 29)
+shape = SubResource("RectangleShape2D_wx5jy")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -33.5)
+shape = SubResource("RectangleShape2D_1fnuj")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -29)
+shape = SubResource("RectangleShape2D_ljeia")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_6g7w7")
+
+[node name="Rest" type="Timer" parent="."]
+one_shot = true
+
+[node name="Attack Timers" type="Node2D" parent="."]
+
+[node name="Laser Lifetime" type="Timer" parent="Attack Timers"]
+wait_time = 2.5
+one_shot = true
+
+[node name="Complement" type="Node" parent="."]
+
+[node name="Uncomplement" type="Node2D" parent="."]
+
+[connection signal="area_entered" from="Hurtbox" to="Hurtbox" method="_on_hit"]
+[connection signal="timeout" from="Hurtbox/Invincibility" to="Hurtbox" method="_on_invincibility_timeout"]
+[connection signal="timeout" from="Rest" to="." method="_on_rest_timeout"]
+[connection signal="timeout" from="Attack Timers/Laser Lifetime" to="." method="_on_laser_lifetime_end"]

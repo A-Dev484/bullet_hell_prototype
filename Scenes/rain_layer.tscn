@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3 uid="uid://bpb4is2vmixns"]
+
+[ext_resource type="PackedScene" uid="uid://juoyrx4karhb" path="res://Scenes/armour_piercing_fin_stabilized_discarding_sabot.tscn" id="1_pxb07"]
+[ext_resource type="Script" uid="uid://dtnqsesa6cyu8" path="res://Scripts/move_down.gd" id="1_ubl0h"]
+
+[node name="Layer" type="Node2D"]
+script = ExtResource("1_ubl0h")
+
+[node name="Armour-piercing fin-stabilized discarding sabot11" parent="." instance=ExtResource("1_pxb07")]
+position = Vector2(-260, -20)
+
+[node name="Armour-piercing fin-stabilized discarding sabot10" parent="." instance=ExtResource("1_pxb07")]
+position = Vector2(-325, -25)
+
+[node name="Armour-piercing fin-stabilized discarding sabot9" parent="." instance=ExtResource("1_pxb07")]
+position = Vector2(-390, -30)
+
+[node name="Armour-piercing fin-stabilized discarding sabot8" parent="." instance=ExtResource("1_pxb07")]
+position = Vector2(260, 20)
+
+[node name="Armour-piercing fin-stabilized discarding sabot7" parent="." instance=ExtResource("1_pxb07")]
+position = Vector2(195, 15)
+
+[node name="Armour-piercing fin-stabilized discarding sabot6" parent="." instance=ExtResource("1_pxb07")]
+position = Vector2(-195, -15)
+
+[node name="Armour-piercing fin-stabilized discarding sabot5" parent="." instance=ExtResource("1_pxb07")]
+position = Vector2(-130, -10)
+
+[node name="Armour-piercing fin-stabilized discarding sabot3" parent="." instance=ExtResource("1_pxb07")]
+position = Vector2(65, 5)
+
+[node name="Armour-piercing fin-stabilized discarding sabot4" parent="." instance=ExtResource("1_pxb07")]
+position = Vector2(130, 10)
+
+[node name="Armour-piercing fin-stabilized discarding sabot2" parent="." instance=ExtResource("1_pxb07")]
+position = Vector2(-65, -5)
+
+[node name="Armour-piercing fin-stabilized discarding sabot" parent="." instance=ExtResource("1_pxb07")]

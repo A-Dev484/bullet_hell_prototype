@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://bmxbbm3ewdtky"]
+
+[ext_resource type="Script" uid="uid://cb4dkgdwt7amp" path="res://Scripts/storm.gd" id="1_hl3he"]
+
+[node name="Storm" type="Node2D"]
+script = ExtResource("1_hl3he")
+
+[node name="Bullets" type="Node" parent="."]
+
+[node name="Stepper" type="Timer" parent="."]
+wait_time = 0.4
+
+[connection signal="timeout" from="Stepper" to="." method="_on_step"]

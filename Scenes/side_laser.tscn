@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://breaybclsr7lb"]
+
+[ext_resource type="Script" uid="uid://438hfnsm7vb8" path="res://Scripts/side_laser.gd" id="1_xl54p"]
+
+[node name="Side Laser" type="Node2D"]
+script = ExtResource("1_xl54p")
+
+[node name="Lasers" type="Node2D" parent="."]
+
+[node name="Cooldown" type="Timer" parent="."]
+wait_time = 2.8
+
+[connection signal="timeout" from="Cooldown" to="." method="_on_cooldown_timeout"]

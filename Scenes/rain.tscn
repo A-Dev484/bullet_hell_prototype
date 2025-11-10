@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://doroiei0nosyv"]
+
+[ext_resource type="Script" uid="uid://byietjid57exd" path="res://Scripts/rain.gd" id="1_l8yrx"]
+
+[node name="Rain" type="Node2D"]
+script = ExtResource("1_l8yrx")
+
+[node name="Stepper" type="Timer" parent="."]
+wait_time = 0.75
+
+[connection signal="timeout" from="Stepper" to="." method="_on_step"]

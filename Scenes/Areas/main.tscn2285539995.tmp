@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://due8sp44enhxh"]
+
+[ext_resource type="PackedScene" uid="uid://dwcp2fgllmquv" path="res://Scenes/player.tscn" id="1_2g4a2"]
+[ext_resource type="PackedScene" uid="uid://ct4spo2jjc61p" path="res://Scenes/le_badguy.tscn" id="2_rii38"]
+[ext_resource type="PackedScene" uid="uid://0p125kbq1hcp" path="res://Scenes/ui.tscn" id="4_emnhx"]
+
+[node name="main" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="player" parent="." instance=ExtResource("1_2g4a2")]
+position = Vector2(0, 310)
+
+[node name="le_badguy" parent="." instance=ExtResource("2_rii38")]
+position = Vector2(0, -276)
+
+[node name="Control" parent="." instance=ExtResource("4_emnhx")]
+offset_top = -400.0
+offset_bottom = -400.0
+
+[editable path="Control"]

@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://chlyeqhlx7hai"]
+
+[ext_resource type="Script" uid="uid://bexn562chojx3" path="res://Scripts/center.gd" id="1_5ylvo"]
+[ext_resource type="Script" uid="uid://cotgucioraali" path="res://Scripts/center_laser.gd" id="1_7f7bg"]
+[ext_resource type="Texture2D" uid="uid://b4c05r6ptfi8c" path="res://Sprites/laser.png" id="1_7712a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7f7bg"]
+size = Vector2(30, 912)
+
+[node name="Center" type="Node2D"]
+script = ExtResource("1_5ylvo")
+
+[node name="Laser_L" type="Node2D" parent="."]
+position = Vector2(-350, 0)
+script = ExtResource("1_7f7bg")
+
+[node name="Sprite2D" type="Sprite2D" parent="Laser_L"]
+scale = Vector2(0.095, 0.095)
+texture = ExtResource("1_7712a")
+
+[node name="Area2D" type="Area2D" parent="Laser_L"]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Laser_L/Area2D"]
+shape = SubResource("RectangleShape2D_7f7bg")
+
+[node name="Laser_R" type="Node2D" parent="."]
+position = Vector2(350, 0)
+script = ExtResource("1_7f7bg")
+
+[node name="Sprite2D" type="Sprite2D" parent="Laser_R"]
+scale = Vector2(0.095, 0.095)
+texture = ExtResource("1_7712a")
+
+[node name="Area2D" type="Area2D" parent="Laser_R"]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Laser_R/Area2D"]
+shape = SubResource("RectangleShape2D_7f7bg")

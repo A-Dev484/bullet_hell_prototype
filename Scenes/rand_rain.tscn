@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://d05lp02spwd02"]
+
+[ext_resource type="Script" uid="uid://ckxbfsqpfnn38" path="res://Scripts/rand_rain.gd" id="1_lw053"]
+
+[node name="RandRain" type="Node2D"]
+script = ExtResource("1_lw053")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.2
+
+[node name="Bullets" type="Node" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_step"]

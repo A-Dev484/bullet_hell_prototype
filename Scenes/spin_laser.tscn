@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://bs5chiyg4e3p2"]
+
+[ext_resource type="Script" uid="uid://b2qvrasrfoy3o" path="res://Scripts/spin_laser.gd" id="1_5jm1a"]
+[ext_resource type="Texture2D" uid="uid://bbemdj4b22fr8" path="res://Sprites/warning line.png" id="1_jy3xu"]
+[ext_resource type="Texture2D" uid="uid://b4c05r6ptfi8c" path="res://Sprites/laser.png" id="2_5jm1a"]
+
+[node name="spin laser" type="Node2D"]
+script = ExtResource("1_5jm1a")
+
+[node name="Laser" type="Node2D" parent="."]
+rotation = 1.5707964
+
+[node name="warning" type="Sprite2D" parent="Laser"]
+scale = Vector2(0.095, 0.2)
+texture = ExtResource("1_jy3xu")
+
+[node name="laser" type="Sprite2D" parent="Laser"]
+visible = false
+scale = Vector2(0.095, 0.2)
+texture = ExtResource("2_5jm1a")
+
+[node name="Lifetime" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="timeout" from="Lifetime" to="." method="_on_lifetime_timeout"]

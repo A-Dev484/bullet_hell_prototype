@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://b4vpbb77n22mu"]
+
+[ext_resource type="Script" uid="uid://bpo2spuk584ah" path="res://Scripts/baller.gd" id="1_ucpr3"]
+
+[node name="Baller" type="Node2D"]
+script = ExtResource("1_ucpr3")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.25
+one_shot = true
+
+[node name="Balls" type="Node2D" parent="."]
+position = Vector2(0, -200)
+
+[connection signal="timeout" from="Timer" to="." method="create_balls"]
